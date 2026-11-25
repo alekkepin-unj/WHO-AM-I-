@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Who Am I? The Mystery of Me</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Palet Pastel Pilihan */
+      --blush: #F7E1E6;
+      --blush-accent: #D9726E;
+      --peach: #FFD6A5;
+      --peach-accent: #D67F45;
+      --lilac: #E6D6F7;
+      --lilac-accent: #8B5AC2;
+      --sage: #D6EAD4;
+      --sage-accent: #528E5C;
+      --lemon: #FEF3B0;
+      --lemon-accent: #B8921F;
+      --mauve: #E6D6E7;
+      --mauve-accent: #9C6197;
+      --coral: #FFC1B6;
+      --coral-accent: #D4655E;
+      --aqua: #D0F0ED;
+      --aqua-accent: #3E9692;
+      --sand: #EAD8B0;
+      --sand-accent: #8C6D38;
+      --sky: #DCE6F7;
+      --sky-accent: #537CB8;
+
+      /* Netral UI Hangat */
+      --bg-page: #FDF8F5;
+      --bg-board: #FFFDF9;
+      --ink: #35323E;
+      --ink-soft: #6C6678;
+      --border-soft: #EFE3DA;
+      --shadow-soft: 0 12px 32px rgba(90, 70, 60, 0.08);
+      --shadow-card: 0 8px 20px rgba(90, 70, 60, 0.09);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(247, 225, 230, 0.75) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(220, 230, 247, 0.7) 0%, transparent 40%),
+        radial-gradient(circle at 80% 88%, rgba(214, 234, 212, 0.65) 0%, transparent 42%),
+        radial-gradient(circle at 18% 85%, rgba(255, 214, 165, 0.55) 0%, transparent 40%),
+        var(--bg-page);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 16px 36px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--blush), var(--lilac));
+      border: 2px solid #fff;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: 0 3px 10px rgba(80, 60, 50, 0.05);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(80, 60, 50, 0.09);
+    }
+
+    .btn-pill.rulebook {
+      background: var(--lemon);
+      border-color: #f3df79;
+      color: #6b5208;
+    }
+
+    .btn-pill.reset {
+      background: var(--blush);
+      border-color: #ecc6cf;
+      color: #823b38;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Setup Screen */
+    .setup-card {
+      max-width: 660px;
+      margin: 18px auto 0;
+      background: var(--bg-board);
+      border: 2px solid #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 28px 24px;
+    }
+
+    .setup-hero {
+      text-align: center;
+      padding: 20px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--blush) 0%, var(--sky) 52%, var(--sage) 100%);
+      margin-bottom: 22px;
+    }
+
+    .setup-hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .setup-hero p {
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .cat-preview-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .cat-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .section-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .player-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .player-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FAF5F1;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .player-avatar-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .player-input-row input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+      min-width: 0;
+    }
+
+    .btn-icon-remove {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink-soft);
+      font-weight: 800;
+      font-size: 1rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-icon-remove:hover:not(:disabled) {
+      background: var(--coral);
+      color: #7c2d28;
+    }
+
+    .setup-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--aqua);
+      color: #215f5c;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: 1.5px solid #b4e4df;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--coral), var(--peach));
+      color: #5a2a24;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(212, 101, 94, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(212, 101, 94, 0.28);
+    }
+
+    .resume-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--lemon);
+      border: 1.5px solid #f0dd7a;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .resume-banner.show {
+      display: flex;
+    }
+
+    .resume-banner p {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #634d09;
+    }
+
+    /* Main Board Layout */
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Pastel Tabletop Board */
+    .board-surface {
+      background: linear-gradient(160deg, #FFFDF9 0%, #FBF3EE 100%);
+      border: 3px solid #fff;
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      padding: 20px 18px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .board-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .board-header h2 {
+      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .board-header span {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--sand);
+      padding: 2px 12px;
+      border-radius: 999px;
+      color: #684f22;
+    }
+
+    /* Turn & Status Banner */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--blush);
+      border: 1.5px solid #fff;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-banner.warning {
+      background: var(--lemon);
+      animation: gentleShake 0.4s ease;
+    }
+
+    .status-banner.ready-card {
+      background: var(--aqua);
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .turn-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .status-message {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Board Arena: Spinner + 5 Decks surrounding it */
+    .board-arena {
+      position: relative;
+      width: 100%;
+      max-width: 590px;
+      aspect-ratio: 1 / 0.94;
+      margin: 4px auto 6px;
+      display: grid;
+      place-items: center;
+    }
+
+    .spinner-wrap {
+      position: relative;
+      width: 58%;
+      aspect-ratio: 1 / 1;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 12px 24px rgba(90, 70, 60, 0.14));
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .slice-label {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .slice-sublabel {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 7.5px;
+      text-anchor: middle;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Center Spinning Arrow */
+    .arrow-rotator {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      transition: transform 3.4s cubic-bezier(0.14, 0.82, 0.18, 1);
+      will-change: transform;
+    }
+
+    .arrow-svg {
+      width: 76%;
+      height: 76%;
+      overflow: visible;
+      filter: drop-shadow(0 4px 6px rgba(45, 38, 52, 0.25));
+    }
+
+    .spin-center-btn {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--ink);
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(45, 38, 52, 0.2);
+      z-index: 5;
+      display: grid;
+      place-items: center;
+    }
+
+    .spin-center-btn:hover:not(:disabled) {
+      transform: scale(1.06);
+      background: var(--lemon);
+    }
+
+    /* 5 Card Decks Positioned Around Wheel */
+    .deck-slot {
+      position: absolute;
+      width: 106px;
+      padding: 9px 8px;
+      border-radius: 14px;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.06), var(--shadow-card);
+      text-align: center;
+      z-index: 3;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+      background: #fff;
+    }
+
+    .deck-slot .deck-icon {
+      font-size: 1.15rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .deck-slot .deck-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.15;
+      display: block;
+    }
+
+    .deck-slot .deck-sub {
+      font-size: 0.63rem;
+      font-weight: 800;
+      opacity: 0.82;
+      display: block;
+    }
+
+    .deck-slot.pos-tl { top: 4%; left: 3%; }
+    .deck-slot.pos-tr { top: 4%; right: 3%; }
+    .deck-slot.pos-mr { top: 53%; right: 1%; transform: translateY(-50%); }
+    .deck-slot.pos-bc { bottom: 0%; left: 50%; transform: translateX(-50%); }
+    .deck-slot.pos-ml { top: 53%; left: 1%; transform: translateY(-50%); }
+
+    .deck-slot.is-highlighted {
+      box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--ink), 0 12px 24px rgba(0, 0, 0, 0.16);
+      animation: pulseDeck 1.1s infinite ease-in-out;
+      cursor: pointer;
+    }
+
+    .deck-slot.pos-bc.is-highlighted {
+      animation: pulseDeckCenter 1.1s infinite ease-in-out;
+    }
+
+    .deck-slot.pos-mr.is-highlighted,
+    .deck-slot.pos-ml.is-highlighted {
+      animation: pulseDeckMid 1.1s infinite ease-in-out;
+    }
+
+    @keyframes pulseDeck {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes pulseDeckCenter {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.07); }
+    }
+    @keyframes pulseDeckMid {
+      0%, 100% { transform: translateY(-50%) scale(1); }
+      50% { transform: translateY(-50%) scale(1.07); }
+    }
+
+    /* Board Bottom Controls */
+    .board-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action-big {
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      border: 2px solid #fff;
+      box-shadow: var(--shadow-card);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-spin-main {
+      background: linear-gradient(135deg, var(--peach), var(--lemon));
+      color: #5f4212;
+    }
+
+    .btn-draw-main {
+      background: linear-gradient(135deg, var(--aqua), var(--sky));
+      color: #214e6b;
+      display: none;
+    }
+
+    .btn-draw-main.show {
+      display: inline-flex;
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Right Panel: Players & My Journey Token Cards */
+    .players-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+
+    .journey-card {
+      background: var(--bg-board);
+      border: 2px solid #fff;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .journey-card.active-turn {
+      border-color: var(--ink);
+      box-shadow: 0 10px 24px rgba(53, 50, 62, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .journey-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .journey-player {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .turn-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--lemon);
+      color: #6b5208;
+    }
+
+    .token-count {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .token-slots {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .token-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .token-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px dashed #d7cdc5;
+      background: #FAF6F2;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      transition: all 0.25s ease;
+    }
+
+    .token-circle.earned {
+      border-style: solid;
+      border-color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      transform: scale(1.06);
+    }
+
+    .token-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+      line-height: 1.1;
+    }
+
+    /* Modals (Card Modal, Rulebook, Win Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(53, 50, 62, 0.42);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FFFDF9;
+      border-radius: 26px;
+      border: 3px solid #fff;
+      box-shadow: 0 24px 48px rgba(45, 38, 52, 0.22);
+      padding: 22px;
+      animation: cardFlipIn 0.28s ease;
+    }
+
+    @keyframes cardFlipIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-modal-header {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      margin-bottom: 16px;
+      border: 2px solid #fff;
+    }
+
+    .card-modal-header .cat-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+
+    .card-modal-header h3 {
+      font-size: 1.35rem;
+      margin-top: 2px;
+    }
+
+    .card-modal-header .fromm-note {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    .card-section {
+      background: #FAF5F0;
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .card-section.challenge-box {
+      background: var(--lemon);
+      border-color: #f0df82;
+    }
+
+    .choice-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 12px 0 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .card-choice {
+      display: block;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .card-choice:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(53, 50, 62, 0.08);
+      border-color: #c9beb5;
+    }
+
+    .card-choice.selected {
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 8px 20px rgba(53, 50, 62, 0.12);
+      transform: translateY(-1px);
+      cursor: default;
+    }
+
+    .card-choice.dimmed {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .choice-hidden-hint {
+      font-size: 0.88rem !important;
+      font-weight: 700 !important;
+      color: var(--ink-soft) !important;
+      font-style: italic;
+    }
+
+    .choice-reveal-text {
+      display: none;
+      animation: revealSlide 0.25s ease;
+    }
+
+    .card-choice.selected .choice-hidden-hint {
+      display: none;
+    }
+
+    .card-choice.selected .choice-reveal-text {
+      display: block;
+    }
+
+    @keyframes revealSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .choice-pill {
+      margin-left: auto;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink-soft);
+      border: 1px solid var(--border-soft);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .card-choice.selected .choice-pill {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .card-section-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-section p {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-skip {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #F3ECE7;
+      color: var(--ink-soft);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .btn-complete {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--sage), var(--aqua));
+      color: #205240;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      border: 1.5px solid #fff;
+      box-shadow: 0 6px 14px rgba(82, 142, 92, 0.2);
+    }
+
+    /* Rulebook List */
+    .rulebook-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .rule-item {
+      background: #FAF5F0;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border-soft);
+    }
+
+    .rule-item strong {
+      color: var(--ink);
+    }
+
+    /* Win Modal */
+    .win-box {
+      text-align: center;
+    }
+
+    .win-trophy {
+      font-size: 3.4rem;
+      margin-bottom: 6px;
+    }
+
+    .win-box h2 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .win-box p {
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 900px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .board-arena {
+        max-width: 440px;
+        aspect-ratio: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .spinner-wrap {
+        width: 82%;
+        max-width: 310px;
+        margin: 4px auto;
+      }
+
+      /* Switch surrounding decks into a clean 5-pill grid below spinner on phones */
+      .decks-mobile-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        width: 100%;
+      }
+
+      .deck-slot {
+        position: static;
+        width: 100%;
+        transform: none !important;
+        padding: 7px 4px;
+      }
+
+      .deck-slot .deck-name {
+        font-size: 0.64rem;
+      }
+
+      .deck-slot .deck-sub {
+        display: none;
+      }
+
+      .modal-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .decks-mobile-grid {
+        display: contents;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🎭</div>
+        <div>
+          <div class="brand-title font-display">WHO AM I?</div>
+          <div class="brand-sub">The Mystery of Me • Erich Fromm</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn-pill rulebook" id="btnOpenRules" type="button">📖 Cara Bermain</button>
+        <button class="btn-pill reset" id="btnNewGameTop" type="button" style="display:none;">🔄 Game Baru</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: SETUP PEMAIN -->
+    <section class="view active" id="setupView">
+      <div class="setup-card">
+        <div class="setup-hero">
+          <h1>Who Am I? The Mystery of Me</h1>
+          <p>Permainan papan reflektif 5 kebutuhan dasar eksistensial Erich Fromm</p>
+          <div class="cat-preview-row" id="setupCategoryPreview"></div>
+        </div>
+
+        <div class="section-label">
+          <span>👥 Siapa saja yang ikut bermain? (2–6 pemain)</span>
+          <span style="font-size:0.8rem; color:var(--ink-soft);" id="playerCountLabel">2 pemain</span>
+        </div>
+
+        <div class="player-inputs" id="playerInputs"></div>
+
+        <div class="setup-actions">
+          <button class="btn-secondary" id="btnAddPlayer" type="button">+ Tambah Pemain</button>
+          <button class="btn-primary" id="btnStartGame" type="button">🎲 Mulai Permainan</button>
+        </div>
+
+        <div class="resume-banner" id="resumeBanner">
+          <p>💾 Ada sesi permainan sebelumnya yang belum selesai.</p>
+          <button class="btn-pill" id="btnResumeGame" type="button">Lanjutkan Game</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PAPAN PERMAINAN -->
+    <section class="view" id="gameView">
+      <div class="game-layout">
+        <!-- Papan Tengah + Spinner -->
+        <main class="board-surface">
+          <div class="board-header">
+            <h2>WHO AM I? — The Mystery of Me</h2>
+            <span>Putar spinner • Ambil kartu • Bagikan ceritamu • Kumpulkan 5 token</span>
+          </div>
+
+          <div class="status-banner" id="statusBanner">
+            <div class="turn-pill" id="activePlayerBadge"></div>
+            <div class="status-message" id="statusMessage">Siap memutar spinner!</div>
+          </div>
+
+          <div class="board-arena">
+            <div class="spinner-wrap">
+              <svg class="wheel-svg" viewBox="0 0 240 240" aria-label="Spinner 5 Kategori">
+                <!-- Lingkaran Luar Putih -->
+                <circle cx="120" cy="120" r="116" fill="#FFFFFF" stroke="#EAD8B0" stroke-width="3" />
+                <g id="wheelSlices"></g>
+                <!-- Pusat Putih Kecil -->
+                <circle cx="120" cy="120" r="32" fill="#FFFFFF" stroke="#35323E" stroke-width="3" />
+              </svg>
+
+              <!-- Jarum Panah Tengah -->
+              <div class="arrow-rotator" id="arrowRotator">
+                <svg class="arrow-svg" viewBox="0 0 100 100">
+                  <!-- Ujung panah mengarah ke atas (12 o'clock) -->
+                  <line x1="50" y1="54" x2="50" y2="14" stroke="#35323E" stroke-width="5" stroke-linecap="round" />
+                  <polygon points="50,3 42,19 58,19" fill="#35323E" />
+                </svg>
+              </div>
+
+              <button class="spin-center-btn" id="btnSpinCenter" type="button">PUTAR</button>
+            </div>
+
+            <!-- 5 Dek Kartu Mengelilingi Spinner -->
+            <div class="decks-mobile-grid" id="decksContainer"></div>
+          </div>
+
+          <div class="board-controls">
+            <button class="btn-action-big btn-spin-main" id="btnSpinMain" type="button">🎯 Putar Spinner</button>
+            <button class="btn-action-big btn-draw-main" id="btnDrawCard" type="button">🃏 Buka Kartu</button>
+          </div>
+        </main>
+
+        <!-- Panel Pemain & Kartu My Journey -->
+        <aside class="players-panel">
+          <div class="panel-title">
+            <span>🧭 My Journey & Token</span>
+            <span style="font-size:0.8rem; color:var(--ink-soft);" id="roundLabel">Target: 5 Token</span>
+          </div>
+          <div id="playersList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL KARTU PERTANYAAN & CHALLENGE -->
+  <div class="modal-backdrop" id="cardModal">
+    <div class="modal-box">
+      <div class="card-modal-header" id="cardModalHeader">
+        <div class="cat-badge" id="cardCategoryBadge"></div>
+        <h3 id="cardCategoryTitle"></h3>
+        <div class="fromm-note" id="cardFrommNote"></div>
+      </div>
+
+      <div class="card-section">
+        <div class="card-section-title">🌤️ Situasi Sehari-hari</div>
+        <p id="cardSituation"></p>
+      </div>
+
+      <div class="choice-divider">
+        <span>👇 Klik untuk pilih salah satu saja:</span>
+      </div>
+
+      <button type="button" class="card-section card-choice" id="choiceQuestionBox">
+        <div class="card-section-title">
+          <span>💭 Pertanyaan Reflektif</span>
+          <span class="choice-pill" id="choiceQuestionPill">Klik untuk buka</span>
+        </div>
+        <p class="choice-hidden-hint" id="choiceQuestionHint">🔒 Isi masih tersembunyi — klik untuk memilih & membuka</p>
+        <p class="choice-reveal-text" id="cardQuestion"></p>
+      </button>
+
+      <button type="button" class="card-section challenge-box card-choice" id="choiceChallengeBox">
+        <div class="card-section-title">
+          <span>✨ Challenge</span>
+          <span class="choice-pill" id="choiceChallengePill">Klik untuk buka</span>
+        </div>
+        <p class="choice-hidden-hint" id="choiceChallengeHint">🔒 Isi masih tersembunyi — klik untuk memilih & membuka</p>
+        <p class="choice-reveal-text" id="cardChallenge"></p>
+      </button>
+
+      <p style="font-size:0.8rem; color:var(--ink-soft); font-weight:700; text-align:center; margin-top:8px;">
+        Diskusikan atau lakukan pilihanmu secara lisan, lalu ambil token:
+      </p>
+
+      <div class="modal-actions">
+        <button class="btn-skip" id="btnSkipCard" type="button">Lewati (Tanpa Token)</button>
+        <button class="btn-complete" id="btnCompleteCard" type="button" disabled>Pilih Pertanyaan atau Challenge dulu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CARA BERMAIN / RULEBOOK -->
+  <div class="modal-backdrop" id="rulesModal">
+    <div class="modal-box">
+      <div class="card-modal-header" style="background: var(--lemon); color:#5f4908;">
+        <div class="cat-badge">Panduan Permainan</div>
+        <h3>📖 Cara Bermain & 5 Konsep Fromm</h3>
+      </div>
+
+      <div class="rulebook-list">
+        <div class="rule-item"><strong>1. Main Bergantian:</strong> Semua pemain bermain di 1 perangkat secara bergiliran.</div>
+        <div class="rule-item"><strong>2. Putar Spinner:</strong> Pemain aktif menekan tombol <em>PUTAR</em> untuk menentukan kategori kartu.</div>
+        <div class="rule-item"><strong>3. Token Sama = Putar Ulang:</strong> Jika panah berhenti di warna/kategori yang tokennya sudah kamu miliki, putar ulang lagi!</div>
+        <div class="rule-item"><strong>4. Pilih Pertanyaan atau Challenge:</strong> Baca situasinya, lalu pilih secara misteri: buka <em>Pertanyaan Reflektif</em> <strong>atau</strong> <em>Challenge</em> (isi baru muncul setelah dipilih). Setelah selesai secara lisan, klik <em>"Selesai & Ambil Token"</em>.</div>
+        <div class="rule-item"><strong>5. Menang:</strong> Pemain pertama yang berhasil mengumpulkan semua <strong>5 token</strong> menjadi pemenang!</div>
+      </div>
+
+      <div class="section-label" style="margin-top:12px;">🌱 5 Kebutuhan Eksistensial Erich Fromm</div>
+      <div class="rulebook-list" id="frommGuideList"></div>
+
+      <button class="btn-primary" id="btnCloseRules" type="button" style="margin-top:8px;">Mengerti, Siap Main!</button>
+    </div>
+  </div>
+
+  <!-- MODAL KEMENANGAN -->
+  <div class="modal-backdrop" id="winModal">
+    <div class="modal-box win-box">
+      <div class="win-trophy">🏆</div>
+      <h2 id="winTitle">Selamat!</h2>
+      <p id="winSubtitle"></p>
+      <div id="winBadges" style="display:flex; justify-content:center; gap:8px; margin-bottom:18px; flex-wrap:wrap;"></div>
+      <div class="modal-actions">
+        <button class="btn-skip" id="btnContinuePlaying" type="button">Lanjut Pemain Lain</button>
+        <button class="btn-complete" id="btnPlayAgain" type="button">🔄 Main Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DEFINISI 5 KATEGORI ERICH FROMM & PALET PASTEL
+    // =========================================================
+    const CATEGORIES = [
+      {
+        id: 'transcendence',
+        name: 'Transendensi',
+        en: 'Transcendence',
+        icon: '✨',
+        bg: '#E6D6F7',       // Lilac
+        accent: '#8B5AC2',
+        textDark: '#4D2B78',
+        posClass: 'pos-tr',
+        meaning: 'Dorongan untuk berkarya, mencipta, dan memberi dampak positif melampaui diri sendiri.'
+      },
+      {
+        id: 'rootedness',
+        name: 'Keberakaran',
+        en: 'Rootedness',
+        icon: '🌿',
+        bg: '#D6EAD4',       // Sage
+        accent: '#528E5C',
+        textDark: '#275430',
+        posClass: 'pos-mr',
+        meaning: 'Kebutuhan merasa punya rumah emosional, rasa aman, dan diterima apa adanya.'
+      },
+      {
+        id: 'identity',
+        name: 'Identitas',
+        en: 'Sense of Identity',
+        icon: '🪞',
+        bg: '#DCE6F7',       // Sky
+        accent: '#537CB8',
+        textDark: '#254473',
+        posClass: 'pos-bc',
+        meaning: 'Kesadaran bahwa dirimu unik, berharga, dan punya suara sendiri—bukan sekadar ikut arus.'
+      },
+      {
+        id: 'orientation',
+        name: 'Orientasi',
+        en: 'Frame of Orientation',
+        icon: '🧭',
+        bg: '#FFD6A5',       // Peach
+        accent: '#D67F45',
+        textDark: '#6E3A13',
+        posClass: 'pos-ml',
+        meaning: 'Kompas hidup, prinsip, dan cara memaknai arah langkah serta tujuan hidup.'
+      },
+      {
+        id: 'relatedness',
+        name: 'Keterhubungan',
+        en: 'Relatedness',
+        icon: '💞',
+        bg: '#FFC1B6',       // Coral
+        accent: '#D4655E',
+        textDark: '#722823',
+        posClass: 'pos-tl',
+        meaning: 'Kebutuhan terhubung secara tulus dengan orang lain lewat empati, kasih, dan saling menghargai.'
+      }
+    ];
+
+    const PLAYER_COLORS = [
+      { bg: '#F7E1E6', text: '#8C3E3B' }, // Blush
+      { bg: '#D0F0ED', text: '#22615E' }, // Aqua
+      { bg: '#FEF3B0', text: '#6D5409' }, // Lemon
+      { bg: '#E6D6E7', text: '#60355D' }, // Mauve
+      { bg: '#FFD6A5', text: '#733D14' }, // Peach
+      { bg: '#DCE6F7', text: '#2A4978' }  // Sky
+    ];
+
+    // =========================================================
+    // 2. PAKET KARTU STARTER (5 KARTU PER KATEGORI = 25 KARTU)
+    // =========================================================
+    const CARDS_DATA = {
+      relatedness: [
+        {
+          situation: 'Kamu melihat seorang teman yang biasanya ceria mendadak diam seharian saat kumpul bersama.',
+          question: 'Bagaimana biasanya kamu merespons orang terdekat yang sedang menarik diri? Apa yang membuatmu nyaman atau ragu untuk mendekat?',
+          challenge: 'Sebutkan satu hal baik yang paling kamu syukuri dari salah satu pemain yang duduk di dekatmu saat ini.'
+        },
+        {
+          situation: 'Di tengah kesibukan kerja atau kuliah, kamu menyadari sudah berminggu-minggu hanya bertukar chat singkat dengan keluarga atau sahabat.',
+          question: 'Hubungan seperti apa yang membuatmu merasa benar-benar "terhubung", bukan sekadar ramai?',
+          challenge: 'Kirim atau ucapkan rencana satu pesan singkat yang tulus untuk seseorang yang ingin kamu sapa minggu ini.'
+        },
+        {
+          situation: 'Terjadi beda pendapat kecil dengan orang yang kamu sayangi, dan suasana mulai agak tegang.',
+          question: 'Saat konflik muncul, apakah kamu lebih sering memilih langsung bicara, menenangkan diri dulu, atau mengalah demi aman?',
+          challenge: 'Praktikkan 1 kalimat "aku merasa..." (bukan menyalahkan) untuk menyampaikan keinginan dengan lembut.'
+        },
+        {
+          situation: 'Seseorang baru saja membantu hal kecil untukmu, padahal dia tidak punya kewajiban melakukannya.',
+          question: 'Kapan terakhir kali kamu merasa benar-benar dipahami oleh seseorang tanpa perlu banyak menjelaskan?',
+          challenge: 'Ceritakan dalam 20 detik satu momen kebaikan orang lain yang masih kamu ingat sampai sekarang.'
+        },
+        {
+          situation: 'Kamu ingin dekat dengan seseorang, tapi takut merepotkan atau ditolak.',
+          question: 'Batasan sehat apa yang menurutmu penting supaya hubungan tetap hangat tanpa membuatmu kehilangan diri sendiri?',
+          challenge: 'Lakukan tos atau jabat tangan hangat dengan pemain di sebelah kananmu sambil bilang satu kata penyemangat.'
+        }
+      ],
+      transcendence: [
+        {
+          situation: 'Hari ini terasa berjalan sangat rutin—bangun, aktivitas, lalu tidur lagi tanpa sesuatu yang terasa "milikmu".',
+          question: 'Aktivitas kreatif atau karya kecil apa yang biasanya bikin kamu lupa waktu dan merasa hidup?',
+          challenge: 'Sebutkan satu ide kecil (karya, masakan, tulisan, atau proyek) yang ingin kamu wujudkan bulan ini.'
+        },
+        {
+          situation: 'Kamu melihat masalah kecil di lingkungan sekitarmu yang sering dikeluhkan orang, tapi belum ada yang bergerak.',
+          question: 'Kontribusi sederhana apa yang ingin kamu tinggalkan agar keberadaanmu terasa berarti bagi orang lain?',
+          challenge: 'Dalam 15 detik, tawarkan satu ide bantuan nyata yang bisa kamu lakukan untuk kelompok/lingkunganmu minggu ini.'
+        },
+        {
+          situation: 'Kamu pernah gagal atau hasilnya jauh dari ekspektasi saat mencoba hal baru.',
+          question: 'Apa pelajaran paling berharga yang muncul justru dari kegagalan atau ketidaksempurnaan itu?',
+          challenge: 'Berikan tepuk tangan apresiasi untuk dirimu sendiri dan sebutkan satu hal baru yang berani kamu coba tahun ini.'
+        },
+        {
+          situation: 'Seseorang memujimu karena sesuatu yang menurutmu biasa saja, tapi ternyata sangat membantu mereka.',
+          question: 'Kemampuan atau kepekaan apa dalam dirimu yang sering kamu anggap remeh padahal sebenarnya berdampak?',
+          challenge: 'Tanyakan ke satu pemain lain: "Menurutmu, hal apa dariku yang paling sering membantu orang lain?"'
+        },
+        {
+          situation: 'Kamu sedang punya energi lebih di akhir pekan dan bebas memilih melakukan apa saja.',
+          question: 'Kalau tidak memikirkan uang atau penilaian orang, apa hal bermakna yang ingin sekali kamu ciptakan?',
+          challenge: 'Gambarkan dalam satu kalimat judul "karya hidup" yang paling mencerminkan dirimu saat ini.'
+        }
+      ],
+      rootedness: [
+        {
+          situation: 'Setelah hari yang panjang dan melelahkan, akhirnya kamu sampai di tempat atau suasana yang membuat bahumu turun lega.',
+          question: 'Tempat, orang, atau kebiasaan apa yang paling membuatmu merasa "pulang" dan aman menjadi diri sendiri?',
+          challenge: 'Tutup mata 5 detik, tarik napas dalam, lalu ceritakan satu aroma atau suasana yang langsung bikin kamu tenang.'
+        },
+        {
+          situation: 'Kamu pindah ke lingkungan baru (kampus, kerjaan, atau komunitas) di mana belum ada yang mengenalmu.',
+          question: 'Apa hal pertama yang biasanya membantumu merasa diterima dan "punya tempat" di lingkungan baru?',
+          challenge: 'Bagikan satu tradisi kecil dari keluarga atau masa kecilmu yang masih kamu jaga sampai sekarang.'
+        },
+        {
+          situation: 'Pikiranmu sedang penuh dengan kekhawatiran soal masa depan sampai sulit menikmati momen sekarang.',
+          question: 'Saat hidup terasa goyah, nilai atau pegangan apa yang paling membantumu tetap membumi?',
+          challenge: 'Sebutkan 3 hal sederhana di sekitarmu saat ini yang membuatmu merasa bersyukur.'
+        },
+        {
+          situation: 'Kamu menemukan foto lama atau benda kenangan yang mengingatkanmu pada versi dirimu beberapa tahun lalu.',
+          question: 'Bagian mana dari masa lalumu yang paling membentuk siapa dirimu hari ini?',
+          challenge: 'Sampaikan satu kalimat terima kasih kepada "dirimu yang dulu" karena sudah bertahan sampai titik ini.'
+        },
+        {
+          situation: 'Terkadang kita terlalu keras pada diri sendiri saat melakukan kesalahan kecil.',
+          question: 'Bagaimana caramu memberi rasa aman dan penerimaan kepada dirimu sendiri di hari-hari yang berat?',
+          challenge: 'Ucapkan satu kalimat lembut yang akan kamu katakan ke sahabatmu jika ia sedang mengalami hari yang buruk.'
+        }
+      ],
+      identity: [
+        {
+          situation: 'Semua orang di sekitarmu tampak berlomba-lomba mengikuti tren atau standar sukses yang sama.',
+          question: 'Nilai atau keunikan apa yang membuatmu tetap merasa "ini aku", meski berbeda dari kebanyakan orang?',
+          challenge: 'Perkenalkan ulang dirimu dalam 1 kalimat tanpa menyebut pekerjaan, jurusan, atau status sosial!'
+        },
+        {
+          situation: 'Kamu diminta memilih antara keputusan yang disukai banyak orang dan keputusan yang paling sesuai kata hatimu.',
+          question: 'Kapan terakhir kali kamu berani berkata "tidak" demi menjaga integritas dan kebutuhan dirimu sendiri?',
+          challenge: 'Sebutkan satu hal yang dulu kamu lakukan hanya demi menyenangkan orang lain, dan sekarang mulai kamu lepaskan.'
+        },
+        {
+          situation: 'Saat sendirian tanpa notifikasi HP selama satu jam, muncul bermacam pikiran tentang dirimu sendiri.',
+          question: 'Sifat apa dalam dirimu yang paling kamu banggakan, dan sifat apa yang sedang belajar kamu terima?',
+          challenge: 'Pilih satu kata sifat yang paling mewakili karakter aslimu saat ini dan jelaskan alasannya secara singkat.'
+        },
+        {
+          situation: 'Seseorang membandingkan pencapaianmu dengan orang lain yang usianya sebaya.',
+          question: 'Bagaimana caramu membedakan antara keinginanmu sendiri dan ekspektasi orang lain?',
+          challenge: 'Sebutkan satu pencapaian pribadi (sekecil apa pun) yang paling kamu banggakan minggu/bulan ini.'
+        },
+        {
+          situation: 'Jika hidupmu dibuatkan film pendek tentang fase hidupmu tahun ini, fokus ceritanya akan sangat personal.',
+          question: 'Babak hidup seperti apa yang sedang kamu jalani sekarang, dan siapa dirimu di babak itu?',
+          challenge: 'Buat judul film pendek tentang fase hidupmu saat ini!'
+        }
+      ],
+      orientation: [
+        {
+          situation: 'Kamu dihadapkan pada dua pilihan hidup yang sama-sama menarik, tapi arahnya bertolak belakang.',
+          question: 'Prinsip utama apa yang selalu kamu jadikan kompas saat harus mengambil keputusan besar?',
+          challenge: 'Sebutkan 2 nilai hidup terpenting bagimu saat ini (misal: kejujuran, kebebasan, keluarga, ketenangan).'
+        },
+        {
+          situation: 'Rencana yang sudah kamu susun rapi tiba-tiba berubah total di luar kendalimu.',
+          question: 'Bagaimana cara pandangmu memaknai kejadian tak terduga agar tidak langsung kehilangan arah?',
+          challenge: 'Ceritakan satu perubahan rencana di hidupmu yang ternyata membawa kebaikan tak terduga.'
+        },
+        {
+          situation: 'Di tengah banyaknya informasi dan opini di media sosial, kadang susah menentukan mana yang benar-benar penting.',
+          question: 'Hal apa yang selalu membuatmu kembali fokus dan ingat tujuan besarmu?',
+          challenge: 'Tentukan satu prioritas utama yang ingin kamu jaga fokusnya dalam 7 hari ke depan.'
+        },
+        {
+          situation: 'Kamu melihat dua orang yang hidupnya sangat berbeda, namun keduanya tampak bahagia dengan caranya masing-masing.',
+          question: 'Menurut versimu sendiri, seperti apa arti "hidup yang cukup dan bermakna" itu?',
+          challenge: 'Lengkapi kalimat ini secara spontan: "Bagiku, hidup terasa bermakna ketika..."'
+        },
+        {
+          situation: 'Setiap pagi kita memilih ke mana energi dan perhatian kita akan diarahkan hari itu.',
+          question: 'Kebiasaan kecil apa yang membantumu menjaga kewarasan dan arah hidup setiap hari?',
+          challenge: 'Bagikan satu kutipan, nasihat, atau prinsip sederhana yang paling sering mengingatkanmu saat lagi bingung.'
+        }
+      ]
+    };
+
+    // =========================================================
+    // 3. STATE PERMAINAN & PENYIMPANAN LOKAL
+    // =========================================================
+    const STORAGE_KEY = 'who_am_i_fromm_state_v1';
+
+    let state = {
+      players: [],          // [{ id, name, colorIdx, tokens: [] }]
+      currentPlayerIdx: 0,
+      winnerIds: [],
+      arrowAngle: 0,
+      isSpinning: false,
+      pendingCategoryId: null,
+      currentCard: null,
+      selectedChoice: null, // 'question' | 'challenge' | null
+      decks: {}             // { categoryId: [cardIdx, ...] }
+    };
+
+    // =========================================================
+    // 4. DOM REFERENCES
+    // =========================================================
+    const setupView = document.getElementById('setupView');
+    const gameView = document.getElementById('gameView');
+    const btnNewGameTop = document.getElementById('btnNewGameTop');
+    const setupCategoryPreview = document.getElementById('setupCategoryPreview');
+    const playerInputs = document.getElementById('playerInputs');
+    const playerCountLabel = document.getElementById('playerCountLabel');
+    const btnAddPlayer = document.getElementById('btnAddPlayer');
+    const btnStartGame = document.getElementById('btnStartGame');
+    const resumeBanner = document.getElementById('resumeBanner');
+    const btnResumeGame = document.getElementById('btnResumeGame');
+
+    const wheelSlices = document.getElementById('wheelSlices');
+    const arrowRotator = document.getElementById('arrowRotator');
+    const btnSpinCenter = document.getElementById('btnSpinCenter');
+    const btnSpinMain = document.getElementById('btnSpinMain');
+    const btnDrawCard = document.getElementById('btnDrawCard');
+    const decksContainer = document.getElementById('decksContainer');
+    const playersList = document.getElementById('playersList');
+    const statusBanner = document.getElementById('statusBanner');
+    const activePlayerBadge = document.getElementById('activePlayerBadge');
+    const statusMessage = document.getElementById('statusMessage');
+
+    const cardModal = document.getElementById('cardModal');
+    const cardModalHeader = document.getElementById('cardModalHeader');
+    const cardCategoryBadge = document.getElementById('cardCategoryBadge');
+    const cardCategoryTitle = document.getElementById('cardCategoryTitle');
+    const cardFrommNote = document.getElementById('cardFrommNote');
+    const cardSituation = document.getElementById('cardSituation');
+    const cardQuestion = document.getElementById('cardQuestion');
+    const cardChallenge = document.getElementById('cardChallenge');
+    const choiceQuestionBox = document.getElementById('choiceQuestionBox');
+    const choiceChallengeBox = document.getElementById('choiceChallengeBox');
+    const choiceQuestionPill = document.getElementById('choiceQuestionPill');
+    const choiceChallengePill = document.getElementById('choiceChallengePill');
+    const choiceQuestionHint = document.getElementById('choiceQuestionHint');
+    const choiceChallengeHint = document.getElementById('choiceChallengeHint');
+    const btnSkipCard = document.getElementById('btnSkipCard');
+    const btnCompleteCard = document.getElementById('btnCompleteCard');
+
+    const rulesModal = document.getElementById('rulesModal');
+    const frommGuideList = document.getElementById('frommGuideList');
+    const btnOpenRules = document.getElementById('btnOpenRules');
+    const btnCloseRules = document.getElementById('btnCloseRules');
+
+    const winModal = document.getElementById('winModal');
+    const winTitle = document.getElementById('winTitle');
+    const winSubtitle = document.getElementById('winSubtitle');
+    const winBadges = document.getElementById('winBadges');
+    const btnContinuePlaying = document.getElementById('btnContinuePlaying');
+    const btnPlayAgain = document.getElementById('btnPlayAgain');
+
+    // =========================================================
+    // 5. HELPER & RENDER SETUP
+    // =========================================================
+    let setupNames = ['Pemain 1', 'Pemain 2'];
+
+    function initStaticUI() {
+      // Chip preview di halaman setup
+      setupCategoryPreview.innerHTML = CATEGORIES.map(cat => `
+        <span class="cat-chip" style="background:${cat.bg}; color:${cat.textDark};">
+          ${cat.icon} ${cat.name}
+        </span>
+      `).join('');
+
+      // Panduan 5 konsep Fromm di modal Rulebook
+      frommGuideList.innerHTML = CATEGORIES.map(cat => `
+        <div class="rule-item" style="background:${cat.bg}; color:${cat.textDark}; border-color:#fff;">
+          <strong>${cat.icon} ${cat.name} (${cat.en}):</strong> ${cat.meaning}
+        </div>
+      `).join('');
+
+      buildSpinnerWheel();
+      buildDecksUI();
+      renderSetupInputs();
+      checkSavedGame();
+    }
+
+    function renderSetupInputs() {
+      playerCountLabel.textContent = `${setupNames.length} pemain`;
+      btnAddPlayer.disabled = setupNames.length >= 6;
+
+      playerInputs.innerHTML = setupNames.map((name, i) => {
+        const col = PLAYER_COLORS[i % PLAYER_COLORS.length];
+        return `
+          <div class="player-input-row">
+            <div class="player-avatar-dot" style="background:${col.bg}; color:${col.text};">${i + 1}</div>
+            <input type="text" maxlength="20" value="${escapeHtml(name)}" data-idx="${i}" placeholder="Nama Pemain ${i + 1}" />
+            <button class="btn-icon-remove" type="button" data-remove="${i}" ${setupNames.length <= 2 ? 'disabled' : ''} title="Hapus pemain">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      playerInputs.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', e => {
+          const idx = Number(e.target.dataset.idx);
+          setupNames[idx] = e.target.value;
+        });
+      });
+
+      playerInputs.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          const idx = Number(e.currentTarget.dataset.remove);
+          if (setupNames.length > 2) {
+            setupNames.splice(idx, 1);
+            renderSetupInputs();
+          }
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================
+    // 6. BANGUN SVG SPINNER WHEEL (5 SEGMEN AKURAT 72°)
+    // =========================================================
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      // 0 deg = 12 o'clock, searah jarum jam
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function createSlicePath(cx, cy, r, startDeg, endDeg) {
+      const start = polarToCartesian(cx, cy, r, startDeg);
+      const end = polarToCartesian(cx, cy, r, endDeg);
+      return `M ${cx} ${cy} L ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 0 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)} Z`;
+    }
+
+    function buildSpinnerWheel() {
+      const cx = 120;
+      const cy = 120;
+      const r = 109;
+      let html = '';
+
+      CATEGORIES.forEach((cat, i) => {
+        const startDeg = i * 72;
+        const endDeg = (i + 1) * 72;
+        const midDeg = startDeg + 36;
+        const path = createSlicePath(cx, cy, r, startDeg, endDeg);
+        const labelPos = polarToCartesian(cx, cy, 72, midDeg);
+        const textRotate = midDeg > 90 && midDeg < 270 ? midDeg + 180 : midDeg;
+
+        html += `
+          <path d="${path}" fill="${cat.bg}" stroke="#FFFFFF" stroke-width="2.5"></path>
+          <g transform="translate(${labelPos.x.toFixed(2)}, ${labelPos.y.toFixed(2)}) rotate(${textRotate})">
+            <text class="slice-label" fill="${cat.textDark}" y="-2">${cat.name}</text>
+            <text class="slice-sublabel" fill="${cat.textDark}" y="9">(${cat.en})</text>
+          </g>
+        `;
+      });
+
+      wheelSlices.innerHTML = html;
+    }
+
+    function buildDecksUI() {
+      decksContainer.innerHTML = CATEGORIES.map(cat => `
+        <button type="button"
+          class="deck-slot ${cat.posClass}"
+          id="deck-${cat.id}"
+          data-cat="${cat.id}"
+          style="background:${cat.bg}; color:${cat.textDark};">
+          <span class="deck-icon">${cat.icon}</span>
+          <span class="deck-name">${cat.name}</span>
+          <span class="deck-sub">${cat.en}</span>
+        </button>
+      `).join('');
+
+      decksContainer.querySelectorAll('.deck-slot').forEach(el => {
+        el.addEventListener('click', () => {
+          if (state.pendingCategoryId === el.dataset.cat) {
+            openCardModal(el.dataset.cat);
+          }
+        });
+      });
+    }
+
+    // =========================================================
+    // 7. LOGIKA GAME, DECK & TOKEN
+    // =========================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function createFreshDecks() {
+      const decks = {};
+      CATEGORIES.forEach(cat => {
+        const indices = CARDS_DATA[cat.id].map((_, idx) => idx);
+        decks[cat.id] = shuffleArray(indices);
+      });
+      return decks;
+    }
+
+    function drawCardFromCategory(categoryId) {
+      if (!state.decks[categoryId] || state.decks[categoryId].length === 0) {
+        state.decks[categoryId] = shuffleArray(CARDS_DATA[categoryId].map((_, idx) => idx));
+      }
+      const cardIdx = state.decks[categoryId].pop();
+      return CARDS_DATA[categoryId][cardIdx];
+    }
+
+    function startNewGame() {
+      const cleaned = setupNames.map((n, i) => n.trim() || `Pemain ${i + 1}`);
+      state = {
+        players: cleaned.map((name, i) => ({
+          id: `p_${i}_${Date.now()}`,
+          name,
+          colorIdx: i % PLAYER_COLORS.length,
+          tokens: []
+        })),
+        currentPlayerIdx: 0,
+        winnerIds: [],
+        arrowAngle: 0,
+        isSpinning: false,
+        pendingCategoryId: null,
+        currentCard: null,
+        selectedChoice: null,
+        decks: createFreshDecks()
+      };
+
+      arrowRotator.style.transition = 'none';
+      arrowRotator.style.transform = 'rotate(0deg)';
+      requestAnimationFrame(() => {
+        arrowRotator.style.transition = 'transform 3.4s cubic-bezier(0.14, 0.82, 0.18, 1)';
+      });
+
+      saveState();
+      switchToGameView();
+      renderBoard();
+    }
+
+    function switchToGameView() {
+      setupView.classList.remove('active');
+      gameView.classList.add('active');
+      btnNewGameTop.style.display = 'inline-flex';
+    }
+
+    function switchToSetupView() {
+      gameView.classList.remove('active');
+      setupView.classList.add('active');
+      btnNewGameTop.style.display = 'none';
+      checkSavedGame();
+    }
+
+    function getActivePlayer() {
+      return state.players[state.currentPlayerIdx];
+    }
+
+    function renderBoard() {
+      const activePlayer = getActivePlayer();
+      if (!activePlayer) return;
+
+      const pColor = PLAYER_COLORS[activePlayer.colorIdx];
+      activePlayerBadge.innerHTML = `
+        <span class="player-avatar-dot" style="width:28px; height:28px; font-size:0.78rem; background:${pColor.bg}; color:${pColor.text};">
+          ${escapeHtml(activePlayer.name.charAt(0).toUpperCase())}
+        </span>
+        <span>Giliran: ${escapeHtml(activePlayer.name)}</span>
+      `;
+
+      // Highlight deck jika sudah ada kategori terpilih
+      document.querySelectorAll('.deck-slot').forEach(el => {
+        el.classList.toggle('is-highlighted', el.dataset.cat === state.pendingCategoryId);
+      });
+
+      // Kontrol tombol spin / buka kartu
+      const hasPending = Boolean(state.pendingCategoryId);
+      btnSpinCenter.disabled = state.isSpinning || hasPending;
+      btnSpinMain.disabled = state.isSpinning || hasPending;
+      btnDrawCard.classList.toggle('show', hasPending);
+
+      if (hasPending) {
+        const cat = CATEGORIES.find(c => c.id === state.pendingCategoryId);
+        btnDrawCard.textContent = `🃏 Buka Kartu ${cat.name}`;
+      }
+
+      // Render My Journey cards untuk semua pemain
+      playersList.innerHTML = state.players.map((p, idx) => {
+        const isCurrent = idx === state.currentPlayerIdx;
+        const col = PLAYER_COLORS[p.colorIdx];
+        const slotsHtml = CATEGORIES.map(cat => {
+          const earned = p.tokens.includes(cat.id);
+          return `
+            <div class="token-slot">
+              <div class="token-circle ${earned ? 'earned' : ''}"
+                   style="${earned ? `background:${cat.bg}; color:${cat.textDark};` : ''}"
+                   title="${cat.name}">
+                ${earned ? cat.icon : ''}
+              </div>
+              <span class="token-label">${cat.name}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="journey-card ${isCurrent ? 'active-turn' : ''}">
+            <div class="journey-top">
+              <div class="journey-player">
+                <span class="player-avatar-dot" style="width:28px; height:28px; font-size:0.78rem; background:${col.bg}; color:${col.text};">
+                  ${escapeHtml(p.name.charAt(0).toUpperCase())}
+                </span>
+                <span>${escapeHtml(p.name)}</span>
+                ${isCurrent ? '<span class="turn-tag">Giliran</span>' : ''}
+              </div>
+              <div class="token-count">${p.tokens.length}/5 Token</div>
+            </div>
+            <div class="token-slots">${slotsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setStatus(text, mode = 'normal') {
+      statusBanner.classList.remove('warning', 'ready-card');
+      if (mode === 'warning') statusBanner.classList.add('warning');
+      if (mode === 'ready') statusBanner.classList.add('ready-card');
+      statusMessage.textContent = text;
+    }
+
+    // =========================================================
+    // 8. SPIN MECHANICS & DETEKSI TOKEN SAMA
+    // =========================================================
+    function handleSpin() {
+      if (state.isSpinning || state.pendingCategoryId) return;
+
+      state.isSpinning = true;
+      setStatus('Panah sedang berputar...');
+      renderBoard();
+
+      // Pilih sudut acak yang tidak berhenti tepat di garis batas (margin >= 9 deg)
+      const sliceIndex = Math.floor(Math.random() * 5);
+      const offsetInSlice = 9 + Math.random() * 54; // 9..63 deg di dalam segmen 72 deg
+      const targetNormalized = sliceIndex * 72 + offsetInSlice;
+
+      const currentMod = ((state.arrowAngle % 360) + 360) % 360;
+      const deltaToTarget = (targetNormalized - currentMod + 360) % 360;
+      const extraSpins = (4 + Math.floor(Math.random() * 3)) * 360; // 4-6 putaran penuh
+
+      state.arrowAngle += extraSpins + deltaToTarget;
+      arrowRotator.style.transform = `rotate(${state.arrowAngle}deg)`;
+
+      setTimeout(() => {
+        state.isSpinning = false;
+        const landedAngle = ((state.arrowAngle % 360) + 360) % 360;
+        const landedIdx = Math.floor(landedAngle / 72) % 5;
+        const category = CATEGORIES[landedIdx];
+        const activePlayer = getActivePlayer();
+
+        if (activePlayer.tokens.includes(category.id)) {
+          // Aturan user: putar ulang jika mendapat warna/kategori yang sudah dimiliki
+          state.pendingCategoryId = null;
+          setStatus(`Kena ${category.name} (${category.icon}) — token sudah dimiliki! Putar ulang.`, 'warning');
+        } else {
+          state.pendingCategoryId = category.id;
+          setStatus(`Berhenti di ${category.icon} ${category.name}! Klik dek atau tombol "Buka Kartu".`, 'ready');
+        }
+
+        saveState();
+        renderBoard();
+      }, 3450);
+    }
+
+    function openCardModal(categoryId) {
+      const cat = CATEGORIES.find(c => c.id === categoryId);
+      if (!cat) return;
+
+      if (!state.currentCard || state.currentCard.categoryId !== categoryId) {
+        const drawn = drawCardFromCategory(categoryId);
+        state.currentCard = { categoryId, ...drawn };
+        state.selectedChoice = null;
+        saveState();
+      }
+
+      cardModalHeader.style.background = cat.bg;
+      cardModalHeader.style.color = cat.textDark;
+      cardCategoryBadge.textContent = `${cat.icon} Kategori ${cat.en}`;
+      cardCategoryTitle.textContent = cat.name;
+      cardFrommNote.textContent = cat.meaning;
+
+      cardSituation.textContent = state.currentCard.situation;
+      cardQuestion.textContent = state.currentCard.question;
+      cardChallenge.textContent = state.currentCard.challenge;
+
+      renderCardChoiceState();
+      cardModal.classList.add('open');
+    }
+
+    function selectCardChoice(choice) {
+      if (state.selectedChoice) return; // Terkunci setelah dibuka agar tidak mengintip opsi lain
+      state.selectedChoice = choice;
+      saveState();
+      renderCardChoiceState();
+    }
+
+    function renderCardChoiceState() {
+      const choice = state.selectedChoice;
+      const isQ = choice === 'question';
+      const isC = choice === 'challenge';
+
+      choiceQuestionBox.classList.toggle('selected', isQ);
+      choiceQuestionBox.classList.toggle('dimmed', isC);
+      choiceQuestionBox.disabled = isC;
+
+      choiceChallengeBox.classList.toggle('selected', isC);
+      choiceChallengeBox.classList.toggle('dimmed', isQ);
+      choiceChallengeBox.disabled = isQ;
+
+      choiceQuestionPill.textContent = isQ ? '✓ Dipilih' : (isC ? 'Terkunci' : 'Klik untuk buka');
+      choiceChallengePill.textContent = isC ? '✓ Dipilih' : (isQ ? 'Terkunci' : 'Klik untuk buka');
+
+      choiceQuestionHint.textContent = isC
+        ? '🔒 Terkunci (kamu memilih Challenge)'
+        : '🔒 Isi masih tersembunyi — klik untuk memilih & membuka';
+      choiceChallengeHint.textContent = isQ
+        ? '🔒 Terkunci (kamu memilih Pertanyaan Reflektif)'
+        : '🔒 Isi masih tersembunyi — klik untuk memilih & membuka';
+
+      if (isQ) {
+        btnCompleteCard.disabled = false;
+        btnCompleteCard.textContent = '✅ Selesai Jawab & Ambil Token';
+      } else if (isC) {
+        btnCompleteCard.disabled = false;
+        btnCompleteCard.textContent = '✅ Selesai Challenge & Ambil Token';
+      } else {
+        btnCompleteCard.disabled = true;
+        btnCompleteCard.textContent = 'Pilih Pertanyaan atau Challenge dulu';
+      }
+    }
+
+    function completeCard(awardToken) {
+      if (awardToken && !state.selectedChoice) return;
+      const activePlayer = getActivePlayer();
+      const catId = state.pendingCategoryId;
+
+      if (awardToken && catId && !activePlayer.tokens.includes(catId)) {
+        activePlayer.tokens.push(catId);
+      }
+
+      cardModal.classList.remove('open');
+      state.pendingCategoryId = null;
+      state.currentCard = null;
+      state.selectedChoice = null;
+
+      // Cek apakah pemain aktif baru saja melengkapi 5 token
+      if (awardToken && activePlayer.tokens.length >= 5 && !state.winnerIds.includes(activePlayer.id)) {
+        state.winnerIds.push(activePlayer.id);
+        saveState();
+        renderBoard();
+        showWinModal(activePlayer);
+        return;
+      }
+
+      advanceTurn(awardToken);
+    }
+
+    function advanceTurn(wasCompleted) {
+      const prevName = getActivePlayer().name;
+      state.currentPlayerIdx = findNextActivePlayerIndex();
+      const nextName = getActivePlayer().name;
+
+      setStatus(
+        wasCompleted
+          ? `Token berhasil diambil oleh ${prevName}! Sekarang giliran ${nextName}.`
+          : `${prevName} melewati giliran. Sekarang giliran ${nextName}.`
+      );
+
+      saveState();
+      renderBoard();
+    }
+
+    function findNextActivePlayerIndex() {
+      const total = state.players.length;
+      for (let step = 1; step <= total; step++) {
+        const candidateIdx = (state.currentPlayerIdx + step) % total;
+        if (state.players[candidateIdx].tokens.length < 5) {
+          return candidateIdx;
+        }
+      }
+      return (state.currentPlayerIdx + 1) % total;
+    }
+
+    function showWinModal(winner) {
+      winTitle.textContent = `Selamat, ${winner.name}! 🎉`;
+      winSubtitle.textContent = `Kamu berhasil mengeksplorasi seluruh 5 kebutuhan dasar Erich Fromm dan melengkapi Mystery of Me!`;
+
+      winBadges.innerHTML = CATEGORIES.map(cat => `
+        <span class="cat-chip" style="background:${cat.bg}; color:${cat.textDark}; padding:6px 12px;">
+          ${cat.icon} ${cat.name}
+        </span>
+      `).join('');
+
+      const remainingPlayers = state.players.some(p => p.tokens.length < 5);
+      btnContinuePlaying.style.display = remainingPlayers ? 'block' : 'none';
+      winModal.classList.add('open');
+    }
+
+    // =========================================================
+    // 9. LOCALSTORAGE AUTO-SAVE
+    // =========================================================
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function checkSavedGame() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          resumeBanner.classList.remove('show');
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.players) && parsed.players.length >= 2) {
+          resumeBanner.classList.add('show');
+        } else {
+          resumeBanner.classList.remove('show');
+        }
+      } catch (_) {
+        resumeBanner.classList.remove('show');
+      }
+    }
+
+    function resumeSavedGame() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state = { ...state, ...parsed, isSpinning: false };
+
+        arrowRotator.style.transition = 'none';
+        arrowRotator.style.transform = `rotate(${state.arrowAngle}deg)`;
+        requestAnimationFrame(() => {
+          arrowRotator.style.transition = 'transform 3.4s cubic-bezier(0.14, 0.82, 0.18, 1)';
+        });
+
+        switchToGameView();
+        setStatus(
+          state.pendingCategoryId
+            ? 'Kartu sudah terbuka — lanjutkan sesi giliran ini!'
+            : 'Permainan dilanjutkan! Putar spinner.'
+        );
+        renderBoard();
+
+        if (state.pendingCategoryId && state.currentCard) {
+          openCardModal(state.pendingCategoryId);
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================
+    // 10. EVENT LISTENERS
+    // =========================================================
+    btnAddPlayer.addEventListener('click', () => {
+      if (setupNames.length < 6) {
+        setupNames.push(`Pemain ${setupNames.length + 1}`);
+        renderSetupInputs();
+      }
+    });
+
+    btnStartGame.addEventListener('click', startNewGame);
+    btnResumeGame.addEventListener('click', resumeSavedGame);
+
+    btnNewGameTop.addEventListener('click', () => {
+      if (confirm('Kembali ke menu setup dan mulai permainan baru?')) {
+        switchToSetupView();
+      }
+    });
+
+    btnSpinCenter.addEventListener('click', handleSpin);
+    btnSpinMain.addEventListener('click', handleSpin);
+    btnDrawCard.addEventListener('click', () => {
+      if (state.pendingCategoryId) {
+        openCardModal(state.pendingCategoryId);
+      }
+    });
+
+    choiceQuestionBox.addEventListener('click', () => selectCardChoice('question'));
+    choiceChallengeBox.addEventListener('click', () => selectCardChoice('challenge'));
+    btnCompleteCard.addEventListener('click', () => completeCard(true));
+    btnSkipCard.addEventListener('click', () => completeCard(false));
+
+    btnOpenRules.addEventListener('click', () => rulesModal.classList.add('open'));
+    btnCloseRules.addEventListener('click', () => rulesModal.classList.remove('open'));
+    rulesModal.addEventListener('click', e => {
+      if (e.target === rulesModal) rulesModal.classList.remove('open');
+    });
+
+    btnContinuePlaying.addEventListener('click', () => {
+      winModal.classList.remove('open');
+      advanceTurn(true);
+    });
+
+    btnPlayAgain.addEventListener('click', () => {
+      winModal.classList.remove('open');
+      switchToSetupView();
+    });
+
+    // Jalankan inisialisasi awal
+    initStaticUI();
+  </script>
+</body>
+</html>
