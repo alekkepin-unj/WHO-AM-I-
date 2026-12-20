@@ -961,26 +961,271 @@
       color: var(--ink);
     }
 
-    /* Win Modal */
+    /* Refleksi Sikap Setelah Pilihan Dibuka */
+    .reflection-box {
+      display: none;
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: #F6F9FC;
+      border: 1.5px solid #DCE6F7;
+      animation: revealSlide 0.25s ease;
+    }
+
+    .reflection-box.show {
+      display: block;
+    }
+
+    .reflection-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .reflection-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid var(--border-soft);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .reflection-opt:hover {
+      border-color: #b7c8e5;
+      background: #FCFDFE;
+    }
+
+    .reflection-opt.selected {
+      background: var(--aqua);
+      border: 2px solid var(--ink);
+      color: #164947;
+    }
+
+    .reflection-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #c9beb5;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      font-size: 0.68rem;
+      background: #fff;
+    }
+
+    .reflection-opt.selected .reflection-radio {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Win / Resume Modal */
     .win-box {
       text-align: center;
+      max-width: 610px;
     }
 
     .win-trophy {
-      font-size: 3.4rem;
-      margin-bottom: 6px;
+      font-size: 3rem;
+      margin-bottom: 4px;
     }
 
     .win-box h2 {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .win-box > p {
+      color: var(--ink-soft);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .resume-summary-card {
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid #fff;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 12px;
+    }
+
+    .resume-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
       margin-bottom: 6px;
     }
 
-    .win-box p {
-      color: var(--ink-soft);
+    .resume-summary-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .resume-summary-card p {
+      font-size: 0.88rem;
       font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 16px;
+      margin-bottom: 0;
+      line-height: 1.45;
+    }
+
+    .resume-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .resume-stat-pill {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .resume-breakdown {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .breakdown-row {
+      background: #FAF5F0;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .breakdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .breakdown-cat {
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    .orientation-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .orientation-tag.prod {
+      background: var(--sage);
+      color: #21512b;
+    }
+
+    .orientation-tag.nonprod {
+      background: var(--coral);
+      color: #742621;
+    }
+
+    .breakdown-quote {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .referral-card {
+      text-align: left;
+      background: #FFF2EC;
+      border: 2px solid var(--coral);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      margin: 12px 0;
+    }
+
+    .referral-card h4 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: #742621;
+      margin-bottom: 5px;
+    }
+
+    .referral-card > p {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #5f312d;
+      margin-bottom: 8px;
+    }
+
+    .referral-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .referral-item {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #f4cbc3;
+    }
+
+    .disclaimer-box {
+      text-align: left;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #F6F0EA;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-resume-mini {
+      margin-top: 9px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: var(--lilac);
+      color: #4d2b78;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border: 1px solid #d5bfe9;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #winModal, #winModal * { visibility: visible; }
+      #winModal {
+        position: static;
+        background: #fff;
+        padding: 0;
+      }
+      .modal-box {
+        box-shadow: none;
+        max-height: none;
+        border: none;
+      }
+      .modal-actions { display: none !important; }
     }
 
     /* Responsive Mobile Layout */
@@ -1179,8 +1424,13 @@
         <p class="choice-reveal-text" id="cardChallenge"></p>
       </button>
 
-      <p style="font-size:0.8rem; color:var(--ink-soft); font-weight:700; text-align:center; margin-top:8px;">
-        Diskusikan atau lakukan pilihanmu secara lisan, lalu ambil token:
+      <div class="reflection-box" id="reflectionBox">
+        <div class="card-section-title" style="color:#2a4978;">🪞 Refleksi Singkat (Pilih 1 yang paling mendekati ceritamu tadi)</div>
+        <div class="reflection-options" id="reflectionOptions"></div>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--ink-soft); font-weight:700; text-align:center; margin-top:10px;">
+        Diskusikan secara lisan, pilih refleksi dirimu, lalu ambil token:
       </p>
 
       <div class="modal-actions">
@@ -1202,8 +1452,8 @@
         <div class="rule-item"><strong>1. Main Bergantian:</strong> Semua pemain bermain di 1 perangkat secara bergiliran.</div>
         <div class="rule-item"><strong>2. Putar Spinner:</strong> Pemain aktif menekan tombol <em>PUTAR</em> untuk menentukan kategori kartu.</div>
         <div class="rule-item"><strong>3. Token Sama = Putar Ulang:</strong> Jika panah berhenti di warna/kategori yang tokennya sudah kamu miliki, putar ulang lagi!</div>
-        <div class="rule-item"><strong>4. Pilih Pertanyaan atau Challenge:</strong> Baca situasinya, lalu pilih secara misteri: buka <em>Pertanyaan Reflektif</em> <strong>atau</strong> <em>Challenge</em> (isi baru muncul setelah dipilih). Setelah selesai secara lisan, klik <em>"Selesai & Ambil Token"</em>.</div>
-        <div class="rule-item"><strong>5. Menang:</strong> Pemain pertama yang berhasil mengumpulkan semua <strong>5 token</strong> menjadi pemenang!</div>
+        <div class="rule-item"><strong>4. Pilih Pertanyaan atau Challenge:</strong> Baca situasinya, lalu pilih secara misteri: buka <em>Pertanyaan Reflektif</em> <strong>atau</strong> <em>Challenge</em> (isi baru muncul setelah dipilih). Setelah berdiskusi secara lisan, pilih 1 refleksi singkat yang paling mendekati ceritamu lalu klik <em>"Selesai & Ambil Token"</em>.</div>
+        <div class="rule-item"><strong>5. Resume & Kemenangan:</strong> Saat semua <strong>5 token</strong> terkumpul, kamu akan mendapatkan <strong>Resume Karakter Erich Fromm</strong> (memetakan orientasi <em>Produktif</em> vs <em>Non-Produktif</em> beserta saran tindak lanjutnya).</div>
       </div>
 
       <div class="section-label" style="margin-top:12px;">🌱 5 Kebutuhan Eksistensial Erich Fromm</div>
@@ -1213,14 +1463,22 @@
     </div>
   </div>
 
-  <!-- MODAL KEMENANGAN -->
+  <!-- MODAL KEMENANGAN & RESUME ERICH FROMM -->
   <div class="modal-backdrop" id="winModal">
     <div class="modal-box win-box">
       <div class="win-trophy">🏆</div>
-      <h2 id="winTitle">Selamat!</h2>
+      <h2 id="winTitle">Resume Perjalananmu</h2>
       <p id="winSubtitle"></p>
-      <div id="winBadges" style="display:flex; justify-content:center; gap:8px; margin-bottom:18px; flex-wrap:wrap;"></div>
-      <div class="modal-actions">
+      <div id="winBadges" style="display:flex; justify-content:center; gap:6px; margin-bottom:14px; flex-wrap:wrap;"></div>
+
+      <div id="resumeContent"></div>
+
+      <div class="disclaimer-box">
+        ℹ️ <strong>Catatan:</strong> Resume ini merupakan media refleksi diri berbasis teori karakter Erich Fromm selama permainan berlangsung, bukan alat diagnosis psikologis atau medis.
+      </div>
+
+      <div class="modal-actions" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));">
+        <button class="btn-skip" id="btnPrintResume" type="button">🖨️ Cetak / PDF</button>
         <button class="btn-skip" id="btnContinuePlaying" type="button">Lanjut Pemain Lain</button>
         <button class="btn-complete" id="btnPlayAgain" type="button">🔄 Main Lagi</button>
       </div>
@@ -1440,20 +1698,95 @@
     };
 
     // =========================================================
+    // 2B. PEMETAAN KARAKTER PRODUKTIF VS NON-PRODUKTIF ERICH FROMM
+    // =========================================================
+    const FROMM_ORIENTATIONS = {
+      productive: {
+        name: 'Produktif',
+        tag: '🌱 Produktif',
+        isProductive: true,
+        summary: 'Mampu mengolah pengalaman secara aktif, jujur pada diri sendiri, menjaga batasan sehat, berkarya dengan tulus, dan mengambil keputusan berdasarkan kesadaran diri.'
+      },
+      receptive: {
+        name: 'Reseptif (Non-Produktif)',
+        tag: '🌧️ Non-Produktif: Reseptif',
+        isProductive: false,
+        summary: 'Cenderung menunggu penyelamatan, arahan, atau validasi dari luar dan merasa kekuatan untuk merasa aman selalu berasal dari orang lain.'
+      },
+      exploitative: {
+        name: 'Eksploitatif (Non-Produktif)',
+        tag: '⚡ Non-Produktif: Eksploitatif',
+        isProductive: false,
+        summary: 'Cenderung ingin mengambil alih, mengendalikan, atau menuntut pihak lain secara berlebihan agar merasa aman atau unggul.'
+      },
+      hoarding: {
+        name: 'Penimbun / Hoarding (Non-Produktif)',
+        tag: '🧱 Non-Produktif: Penimbun',
+        isProductive: false,
+        summary: 'Cenderung memendam perasaan, menutup diri, menjaga jarak emosional, dan bertahan pada pola lama karena khawatir terluka jika terbuka.'
+      },
+      marketing: {
+        name: 'Pemasaran / Marketing (Non-Produktif)',
+        tag: '🎭 Non-Produktif: Pemasaran',
+        isProductive: false,
+        summary: 'Cenderung menilai nilai diri berdasarkan citra luar, tren, atau penerimaan orang lain hingga mudah mengorbankan keaslian diri.'
+      }
+    };
+
+    const CATEGORY_REFLECTIONS = {
+      relatedness: [
+        { orientation: 'productive', text: 'Saya berusaha hadir tulus, mendengarkan, dan menjaga batasan yang sehat dalam relasi.' },
+        { orientation: 'receptive', text: 'Saya cenderung menunggu orang lain mendekat duluan atau bergantung penuh agar merasa aman.' },
+        { orientation: 'hoarding', text: 'Saya lebih sering memendam perasaan dan menjaga jarak supaya tidak kecewa atau terluka.' },
+        { orientation: 'marketing', text: 'Saya sering menyesuaikan sikap berlebihan hanya supaya tetap disukai dan diterima.' },
+        { orientation: 'exploitative', text: 'Saya cenderung ingin mendominasi percakapan atau menuntut orang lain mengikuti cara saya.' }
+      ],
+      transcendence: [
+        { orientation: 'productive', text: 'Saya berani berkarya, belajar dari proses, dan memberi kontribusi bermakna dengan tulus.' },
+        { orientation: 'receptive', text: 'Saya sering menunggu dorongan atau kesempatan datang dari orang lain sebelum berani bergerak.' },
+        { orientation: 'hoarding', text: 'Saya menyimpan ide dan kemampuan untuk diri sendiri karena takut dikritik atau gagal.' },
+        { orientation: 'marketing', text: 'Saya lebih fokus mengejar pengakuan, pujian, atau tampilan hasil daripada maknanya.' },
+        { orientation: 'exploitative', text: 'Saya merasa terdorong mengalahkan orang lain atau mengambil keuntungan cepat tanpa proses.' }
+      ],
+      rootedness: [
+        { orientation: 'productive', text: 'Saya menemukan rasa aman dari penerimaan diri dan membangun kehangatan yang sehat dengan sekitar.' },
+        { orientation: 'receptive', text: 'Saya merasa hanya bisa tenang kalau terus bergantung pada satu sosok atau lingkungan lama.' },
+        { orientation: 'hoarding', text: 'Saya sulit membuka diri ke suasana baru dan cenderung mengurung diri di zona aman.' },
+        { orientation: 'marketing', text: 'Saya mudah mengubah kepribadian demi cepat diterima di mana saja walau terasa melelahkan.' },
+        { orientation: 'exploitative', text: 'Saya cenderung menuntut lingkungan baru segera menyesuaikan diri dengan kenyamanan saya.' }
+      ],
+      identity: [
+        { orientation: 'productive', text: 'Saya mengenali keunikan diri, berani berkata jujur, dan bertindak selaras dengan nilai saya.' },
+        { orientation: 'receptive', text: 'Saya masih sering bingung siapa diri saya tanpa arahan atau persetujuan dari orang terdekat.' },
+        { orientation: 'hoarding', text: 'Saya menyembunyikan sisi asli diri saya dan jarang menunjukkan pendapat jujur ke orang lain.' },
+        { orientation: 'marketing', text: 'Saya merasa nilai diri saya ditentukan oleh pencapaian, tren, atau standar sukses di luar sana.' },
+        { orientation: 'exploitative', text: 'Saya membuktikan jati diri dengan cara menonjolkan keunggulan atau mengontrol pandangan orang lain.' }
+      ],
+      orientation: [
+        { orientation: 'productive', text: 'Saya punya prinsip yang jernih dan tetap fleksibel memaknai perubahan hidup secara realistis.' },
+        { orientation: 'receptive', text: 'Saat bingung menentukan arah, saya cenderung pasrah dan menyerahkan keputusan ke orang lain.' },
+        { orientation: 'hoarding', text: 'Saya kaku pada rencana lama dan sangat cemas ketika sesuatu berubah di luar kendali.' },
+        { orientation: 'marketing', text: 'Arah hidup saya sering berubah-ubah mengikuti apa yang sedang dianggap keren oleh banyak orang.' },
+        { orientation: 'exploitative', text: 'Saya menetapkan tujuan dengan cara menekan diri atau orang lain agar target tercapai dengan segala cara.' }
+      ]
+    };
+
+    // =========================================================
     // 3. STATE PERMAINAN & PENYIMPANAN LOKAL
     // =========================================================
     const STORAGE_KEY = 'who_am_i_fromm_state_v1';
 
     let state = {
-      players: [],          // [{ id, name, colorIdx, tokens: [] }]
+      players: [],          // [{ id, name, colorIdx, tokens: [], reflections: [] }]
       currentPlayerIdx: 0,
       winnerIds: [],
       arrowAngle: 0,
       isSpinning: false,
       pendingCategoryId: null,
       currentCard: null,
-      selectedChoice: null, // 'question' | 'challenge' | null
-      decks: {}             // { categoryId: [cardIdx, ...] }
+      selectedChoice: null,       // 'question' | 'challenge' | null
+      selectedReflectionIdx: null, // index dalam CATEGORY_REFLECTIONS[catId]
+      decks: {}                   // { categoryId: [cardIdx, ...] }
     };
 
     // =========================================================
@@ -1495,6 +1828,8 @@
     const choiceChallengePill = document.getElementById('choiceChallengePill');
     const choiceQuestionHint = document.getElementById('choiceQuestionHint');
     const choiceChallengeHint = document.getElementById('choiceChallengeHint');
+    const reflectionBox = document.getElementById('reflectionBox');
+    const reflectionOptions = document.getElementById('reflectionOptions');
     const btnSkipCard = document.getElementById('btnSkipCard');
     const btnCompleteCard = document.getElementById('btnCompleteCard');
 
@@ -1507,6 +1842,8 @@
     const winTitle = document.getElementById('winTitle');
     const winSubtitle = document.getElementById('winSubtitle');
     const winBadges = document.getElementById('winBadges');
+    const resumeContent = document.getElementById('resumeContent');
+    const btnPrintResume = document.getElementById('btnPrintResume');
     const btnContinuePlaying = document.getElementById('btnContinuePlaying');
     const btnPlayAgain = document.getElementById('btnPlayAgain');
 
@@ -1679,7 +2016,8 @@
           id: `p_${i}_${Date.now()}`,
           name,
           colorIdx: i % PLAYER_COLORS.length,
-          tokens: []
+          tokens: [],
+          reflections: []
         })),
         currentPlayerIdx: 0,
         winnerIds: [],
@@ -1688,6 +2026,7 @@
         pendingCategoryId: null,
         currentCard: null,
         selectedChoice: null,
+        selectedReflectionIdx: null,
         decks: createFreshDecks()
       };
 
@@ -1778,9 +2117,17 @@
               <div class="token-count">${p.tokens.length}/5 Token</div>
             </div>
             <div class="token-slots">${slotsHtml}</div>
+            ${p.tokens.length >= 5 ? `<button type="button" class="btn-resume-mini" data-resume-player="${escapeHtml(p.id)}">📄 Lihat Resume Erich Fromm</button>` : ''}
           </div>
         `;
       }).join('');
+
+      playersList.querySelectorAll('[data-resume-player]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = state.players.find(pl => pl.id === btn.dataset.resumePlayer);
+          if (target) showWinModal(target, true);
+        });
+      });
     }
 
     function setStatus(text, mode = 'normal') {
@@ -1839,8 +2186,11 @@
 
       if (!state.currentCard || state.currentCard.categoryId !== categoryId) {
         const drawn = drawCardFromCategory(categoryId);
-        state.currentCard = { categoryId, ...drawn };
+        const refPool = CATEGORY_REFLECTIONS[categoryId] || [];
+        const reflectionOrder = shuffleArray(refPool.map((_, i) => i));
+        state.currentCard = { categoryId, ...drawn, reflectionOrder };
         state.selectedChoice = null;
+        state.selectedReflectionIdx = null;
         saveState();
       }
 
@@ -1854,8 +2204,37 @@
       cardQuestion.textContent = state.currentCard.question;
       cardChallenge.textContent = state.currentCard.challenge;
 
+      renderReflectionOptions(categoryId);
       renderCardChoiceState();
       cardModal.classList.add('open');
+    }
+
+    function renderReflectionOptions(categoryId) {
+      const pool = CATEGORY_REFLECTIONS[categoryId] || [];
+      const order = state.currentCard && Array.isArray(state.currentCard.reflectionOrder)
+        ? state.currentCard.reflectionOrder
+        : pool.map((_, i) => i);
+
+      reflectionOptions.innerHTML = order.map(origIdx => {
+        const item = pool[origIdx];
+        if (!item) return '';
+        const isSel = state.selectedReflectionIdx === origIdx;
+        return `
+          <button type="button" class="reflection-opt ${isSel ? 'selected' : ''}" data-ref-idx="${origIdx}">
+            <span class="reflection-radio">${isSel ? '✓' : ''}</span>
+            <span>${escapeHtml(item.text)}</span>
+          </button>
+        `;
+      }).join('');
+
+      reflectionOptions.querySelectorAll('.reflection-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedReflectionIdx = Number(btn.dataset.refIdx);
+          saveState();
+          renderReflectionOptions(categoryId);
+          renderCardChoiceState();
+        });
+      });
     }
 
     function selectCardChoice(choice) {
@@ -1869,6 +2248,8 @@
       const choice = state.selectedChoice;
       const isQ = choice === 'question';
       const isC = choice === 'challenge';
+      const hasChoice = isQ || isC;
+      const hasReflection = state.selectedReflectionIdx !== null && state.selectedReflectionIdx !== undefined;
 
       choiceQuestionBox.classList.toggle('selected', isQ);
       choiceQuestionBox.classList.toggle('dimmed', isC);
@@ -1888,38 +2269,57 @@
         ? '🔒 Terkunci (kamu memilih Pertanyaan Reflektif)'
         : '🔒 Isi masih tersembunyi — klik untuk memilih & membuka';
 
-      if (isQ) {
-        btnCompleteCard.disabled = false;
-        btnCompleteCard.textContent = '✅ Selesai Jawab & Ambil Token';
-      } else if (isC) {
-        btnCompleteCard.disabled = false;
-        btnCompleteCard.textContent = '✅ Selesai Challenge & Ambil Token';
-      } else {
+      reflectionBox.classList.toggle('show', hasChoice);
+
+      if (!hasChoice) {
         btnCompleteCard.disabled = true;
         btnCompleteCard.textContent = 'Pilih Pertanyaan atau Challenge dulu';
+      } else if (!hasReflection) {
+        btnCompleteCard.disabled = true;
+        btnCompleteCard.textContent = 'Pilih 1 refleksi singkat dulu';
+      } else {
+        btnCompleteCard.disabled = false;
+        btnCompleteCard.textContent = isQ
+          ? '✅ Selesai Jawab & Ambil Token'
+          : '✅ Selesai Challenge & Ambil Token';
       }
     }
 
     function completeCard(awardToken) {
-      if (awardToken && !state.selectedChoice) return;
+      if (awardToken && (!state.selectedChoice || state.selectedReflectionIdx === null || state.selectedReflectionIdx === undefined)) {
+        return;
+      }
       const activePlayer = getActivePlayer();
       const catId = state.pendingCategoryId;
 
       if (awardToken && catId && !activePlayer.tokens.includes(catId)) {
         activePlayer.tokens.push(catId);
+        if (!Array.isArray(activePlayer.reflections)) activePlayer.reflections = [];
+        const pool = CATEGORY_REFLECTIONS[catId] || [];
+        const chosenRef = pool[state.selectedReflectionIdx];
+        if (chosenRef) {
+          activePlayer.reflections = activePlayer.reflections.filter(r => r.categoryId !== catId);
+          activePlayer.reflections.push({
+            categoryId: catId,
+            choiceType: state.selectedChoice,
+            orientation: chosenRef.orientation,
+            text: chosenRef.text
+          });
+        }
       }
 
       cardModal.classList.remove('open');
       state.pendingCategoryId = null;
       state.currentCard = null;
       state.selectedChoice = null;
+      state.selectedReflectionIdx = null;
 
       // Cek apakah pemain aktif baru saja melengkapi 5 token
       if (awardToken && activePlayer.tokens.length >= 5 && !state.winnerIds.includes(activePlayer.id)) {
         state.winnerIds.push(activePlayer.id);
         saveState();
         renderBoard();
-        showWinModal(activePlayer);
+        showWinModal(activePlayer, false);
         return;
       }
 
@@ -1952,18 +2352,130 @@
       return (state.currentPlayerIdx + 1) % total;
     }
 
-    function showWinModal(winner) {
-      winTitle.textContent = `Selamat, ${winner.name}! 🎉`;
-      winSubtitle.textContent = `Kamu berhasil mengeksplorasi seluruh 5 kebutuhan dasar Erich Fromm dan melengkapi Mystery of Me!`;
+    let winModalReviewMode = false;
+
+    function buildFrommResume(player) {
+      const refs = Array.isArray(player.reflections) ? player.reflections : [];
+      const total = refs.length;
+      const prodCount = refs.filter(r => r.orientation === 'productive').length;
+      const nonProdRefs = refs.filter(r => r.orientation !== 'productive');
+      const nonProdCount = nonProdRefs.length;
+
+      // Hitung tipe non-produktif terbanyak
+      const freq = {};
+      nonProdRefs.forEach(r => {
+        freq[r.orientation] = (freq[r.orientation] || 0) + 1;
+      });
+      const dominantNonProdKey = Object.keys(freq).sort((a, b) => freq[b] - freq[a])[0] || null;
+      const dominantInfo = dominantNonProdKey ? FROMM_ORIENTATIONS[dominantNonProdKey] : null;
+
+      let summaryBg = 'var(--sage)';
+      let summaryTextColor = '#21512b';
+      let badgeLabel = '🌱 Orientasi Karakter Produktif';
+      let heading = 'Dominan Karakter Produktif';
+      let bodyText = 'Selamat! Pilihan refleksimu menunjukkan orientasi karakter produktif Erich Fromm: kamu cenderung aktif mengolah emosi, jujur pada jati diri, berani mencipta, dan membangun relasi dengan batasan sehat.';
+
+      if (total === 0) {
+        summaryBg = 'var(--sky)';
+        summaryTextColor = '#254473';
+        badgeLabel = '🧭 Ringkasan Sesi';
+        heading = '5 Stempel Selesai';
+        bodyText = 'Seluruh 5 kategori berhasil dieksplorasi pada sesi ini.';
+      } else if (nonProdCount >= 3) {
+        summaryBg = 'var(--coral)';
+        summaryTextColor = '#722823';
+        badgeLabel = '⚠️ Kecenderungan Non-Produktif';
+        heading = dominantInfo
+          ? `Dominan Pola ${dominantInfo.name}`
+          : 'Dominan Orientasi Non-Produktif';
+        bodyText = `${dominantInfo ? dominantInfo.summary + ' ' : ''}Menurut Erich Fromm, mengenali pola non-produktif adalah langkah awal penting untuk bergerak menuju kehidupan yang lebih sehat, otonom, dan bermakna.`;
+      } else if (nonProdCount >= 1) {
+        summaryBg = 'var(--lemon)';
+        summaryTextColor = '#5f4908';
+        badgeLabel = '🌗 Produktif & Area Bertumbuh';
+        heading = 'Kombinasi Produktif + Pola Non-Produktif';
+        bodyText = `Sebagian besar responsmu sudah mengarah ke karakter produktif (${prodCount}/${total}), namun masih ada ${nonProdCount} area yang condong ke pola non-produktif${dominantInfo ? ` (terutama ${dominantInfo.name})` : ''}. Area ini bisa jadi fokus refleksi dan penguatan diri ke depan.`;
+      }
+
+      const breakdownHtml = CATEGORIES.map(cat => {
+        const ref = refs.find(r => r.categoryId === cat.id);
+        if (!ref) {
+          return `
+            <div class="breakdown-row">
+              <div class="breakdown-top">
+                <span class="breakdown-cat">${cat.icon} ${cat.name} (${cat.en})</span>
+                <span class="orientation-tag prod">Stempel Terkumpul</span>
+              </div>
+              <div class="breakdown-quote">Diselesaikan melalui diskusi lisan.</div>
+            </div>
+          `;
+        }
+        const ori = FROMM_ORIENTATIONS[ref.orientation] || FROMM_ORIENTATIONS.productive;
+        return `
+          <div class="breakdown-row">
+            <div class="breakdown-top">
+              <span class="breakdown-cat">${cat.icon} ${cat.name}</span>
+              <span class="orientation-tag ${ori.isProductive ? 'prod' : 'nonprod'}">${ori.tag}</span>
+            </div>
+            <div class="breakdown-quote">"${escapeHtml(ref.text)}"</div>
+          </div>
+        `;
+      }).join('');
+
+      const needsReferral = nonProdCount > 0;
+      const referralHtml = needsReferral ? `
+        <div class="referral-card">
+          <h4>💛 Dukungan & Rujukan Tenaga Profesional</h4>
+          <p>${nonProdCount >= 3
+            ? 'Karena kecenderungan orientasi non-produktif cukup dominan pada refleksimu kali ini, sangat disarankan untuk berbincang dengan tenaga profesional agar mendapat ruang pendampingan yang aman dan terarah:'
+            : 'Jika pola non-produktif di salah satu kategori di atas terasa sering berulang atau cukup membebani keseharianmu, Anda dapat mempertimbangkan berkonsultasi dengan tenaga profesional:'}</p>
+          <div class="referral-list">
+            <div class="referral-item"><strong>1. Psikolog Klinis / Konselor Profesional (HIMPSI):</strong> Cari psikolog berizin praktik melalui direktori resmi <em>himpsi.or.id</em> atau layanan konseling tatap muka/daring terpercaya.</div>
+            <div class="referral-item"><strong>2. Puskesmas & Poli Psikologi RSUD / Rumah Sakit:</strong> Banyak Puskesmas dan RS daerah menyediakan layanan psikolog klinis (dapat diakses termasuk dengan rujukan BPJS Kesehatan sesuai prosedur).</div>
+            <div class="referral-item"><strong>3. Unit Konseling Kampus / Komunitas:</strong> Layanan bimbingan konseling di sekolah/kampus atau lembaga konseling komunitas terakreditasi.</div>
+            <div class="referral-item"><strong>4. Layanan Konseling & Darurat Kemenkes RI (SEJIWA — 119 ext. 8):</strong> Hubungi <strong>119 (ekstensi 8)</strong> untuk dukungan psikologis awal gratis atau kondisi krisis emosional.</div>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="resume-summary-card" style="background:${summaryBg}; color:${summaryTextColor};">
+          <span class="resume-badge">${badgeLabel}</span>
+          <h3>${heading}</h3>
+          <p>${bodyText}</p>
+          ${total > 0 ? `
+            <div class="resume-stats">
+              <div class="resume-stat-pill">🌱 Produktif: ${prodCount} / ${total}</div>
+              <div class="resume-stat-pill">🧭 Non-Produktif: ${nonProdCount} / ${total}</div>
+            </div>
+          ` : ''}
+        </div>
+        <div class="resume-breakdown">${breakdownHtml}</div>
+        ${referralHtml}
+      `;
+    }
+
+    function showWinModal(winner, isReview = false) {
+      winModalReviewMode = isReview;
+      winTitle.textContent = `Resume ${winner.name} 🏆`;
+      winSubtitle.textContent = `Semua 5 stempel kebutuhan dasar Erich Fromm telah terkumpul! Berikut ringkasan karaktermu:`;
 
       winBadges.innerHTML = CATEGORIES.map(cat => `
-        <span class="cat-chip" style="background:${cat.bg}; color:${cat.textDark}; padding:6px 12px;">
+        <span class="cat-chip" style="background:${cat.bg}; color:${cat.textDark}; padding:5px 11px;">
           ${cat.icon} ${cat.name}
         </span>
       `).join('');
 
+      resumeContent.innerHTML = buildFrommResume(winner);
+
       const remainingPlayers = state.players.some(p => p.tokens.length < 5);
-      btnContinuePlaying.style.display = remainingPlayers ? 'block' : 'none';
+      if (isReview) {
+        btnContinuePlaying.style.display = 'block';
+        btnContinuePlaying.textContent = 'Tutup Resume';
+      } else {
+        btnContinuePlaying.style.display = remainingPlayers ? 'block' : 'none';
+        btnContinuePlaying.textContent = 'Lanjut Pemain Lain';
+      }
       winModal.classList.add('open');
     }
 
@@ -2059,9 +2571,13 @@
       if (e.target === rulesModal) rulesModal.classList.remove('open');
     });
 
+    btnPrintResume.addEventListener('click', () => window.print());
+
     btnContinuePlaying.addEventListener('click', () => {
       winModal.classList.remove('open');
-      advanceTurn(true);
+      if (!winModalReviewMode) {
+        advanceTurn(true);
+      }
     });
 
     btnPlayAgain.addEventListener('click', () => {
